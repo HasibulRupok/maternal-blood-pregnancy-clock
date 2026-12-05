@@ -1,0 +1,103 @@
+[    1.7s] common genes 17629 expressed in all cohorts 9159
+[    3.8s] newyork anchor samples 61
+[    3.8s] calgary anchor samples 326
+[    3.8s] markers available {'Neutrophils': 9, 'Monocytes': 6, 'T cells': 9, 'CD8 T cells': 2, 'B cells': 8, 'NK cells': 4, 'Erythroid': 8, 'Plasma cells': 2, 'Platelets': 4}
+[    4.1s] training samples 267 women 57 GA 9.4 39.9
+[    4.1s] model Elastic net (anchor-mapped)
+[  115.0s]   enet repeat 1/5 done
+[  231.5s]   enet repeat 2/5 done
+[  331.9s]   enet repeat 3/5 done
+[  457.0s]   enet repeat 4/5 done
+[  577.1s]   enet repeat 5/5 done
+[  631.0s] model Elastic net (naive z-score)
+[  743.0s]   enet repeat 1/5 done
+[  851.7s]   enet repeat 2/5 done
+[  944.6s]   enet repeat 3/5 done
+[ 1053.5s]   enet repeat 4/5 done
+[ 1163.8s]   enet repeat 5/5 done
+[ 1209.9s] model Ridge, cell scores only
+[ 1210.6s]   ridge repeat 1/5 done
+[ 1211.3s]   ridge repeat 2/5 done
+[ 1212.0s]   ridge repeat 3/5 done
+[ 1212.6s]   ridge repeat 4/5 done
+[ 1213.3s]   ridge repeat 5/5 done
+[ 1230.2s] model Elastic net (cell-adjusted)
+[ 1310.6s]   enet repeat 1/5 done
+[ 1394.9s]   enet repeat 2/5 done
+[ 1480.9s]   enet repeat 3/5 done
+[ 1566.1s]   enet repeat 4/5 done
+[ 1642.3s]   enet repeat 5/5 done
+[ 1742.9s] 
+         MAE_clock  MAE_clock_lo  MAE_clock_hi  MAE_anchor_mean  MAE_oracle_mean     r  frac_clock_better
+cohort                                                                                                   
+calgary       3.98          3.54          4.55             4.94             4.94  0.59                1.0
+newyork       6.14          5.37          7.04             8.40             8.38  0.66                1.0
+vdaart        4.35          3.63          5.30             2.35             2.31  0.41                0.0
+[ 1743.6s] 
+                          model                         cohort    n    MAE   RMSE     r   bias  slope  MAE_lo  MAE_hi
+0   Elastic net (anchor-mapped)  Detroit (internal, nested CV)  267   4.12   5.38  0.75   0.06   0.58    3.64    4.66
+1   Elastic net (anchor-mapped)             Calgary (external)  228   3.91   4.86  0.59   1.15   0.62    3.52    4.32
+2   Elastic net (anchor-mapped)            New York (external)  147   6.06   7.41  0.67   1.84   0.42    5.45    6.66
+3   Elastic net (anchor-mapped)              VDAART (external)  157   4.35   5.31  0.41   3.72   0.62    3.85    4.84
+4   Elastic net (naive z-score)  Detroit (internal, nested CV)  267   4.16   5.39  0.75   0.11   0.59    3.67    4.68
+5   Elastic net (naive z-score)             Calgary (external)  228   3.91   4.88  0.60   0.70   0.66    3.51    4.32
+6   Elastic net (naive z-score)            New York (external)  147   6.09   7.60  0.65   1.90   0.45    5.45    6.73
+7   Elastic net (naive z-score)              VDAART (external)  157  11.29  11.89  0.44  11.29   0.66   10.73   11.87
+8       Ridge, cell scores only  Detroit (internal, nested CV)  267   6.03   7.34  0.45   0.08   0.20    5.71    6.36
+9       Ridge, cell scores only             Calgary (external)  228   4.53   5.38  0.27   1.57   0.16    4.27    4.77
+10      Ridge, cell scores only            New York (external)  147   7.38   8.66  0.52   2.12   0.17    7.01    7.77
+11      Ridge, cell scores only              VDAART (external)  157   9.07   9.68  0.36   9.06   0.45    8.54    9.58
+12  Elastic net (cell-adjusted)  Detroit (internal, nested CV)  267   5.81   7.14  0.49   0.01   0.24    5.42    6.22
+13  Elastic net (cell-adjusted)             Calgary (external)  228   3.75   4.50  0.54   0.74   0.41    3.48    4.03
+14  Elastic net (cell-adjusted)            New York (external)  147   7.15   8.53  0.49   1.62   0.22    6.60    7.75
+15  Elastic net (cell-adjusted)              VDAART (external)  157   7.44   8.47  0.09   7.39   0.11    6.82    8.10
+[ 1881.0s] 
+                                                                   model                 cohort window  n_case  n_term     OR  OR_lo  OR_hi      p    AUC
+0                                            Elastic net (anchor-mapped)                detroit     T1      65      49  1.079  0.966  1.206  0.179  0.587
+3                                            Elastic net (anchor-mapped)                detroit     T2      62      51  1.062  0.961  1.174  0.237  0.561
+6                                            Elastic net (anchor-mapped)                calgary     T1      51     114  1.068  0.984  1.159  0.115  0.574
+9                                            Elastic net (anchor-mapped)                calgary     T2      47     114  1.078  0.996  1.166  0.062  0.612
+13                                           Elastic net (anchor-mapped)  pooled (fixed effect)     T1     116     163  1.072  1.004  1.145  0.039    NaN
+16                                           Elastic net (anchor-mapped)  pooled (fixed effect)     T2     109     165  1.072  1.008  1.140  0.028    NaN
+18  Elastic net (anchor-mapped) | Detroit samples >=14 d before delivery                detroit     T1      65      49  1.079  0.966  1.206  0.179  0.587
+21  Elastic net (anchor-mapped) | Detroit samples >=14 d before delivery                detroit     T2      55      51  1.033  0.932  1.146  0.534  0.533
+24  Elastic net (anchor-mapped) | Detroit samples >=14 d before delivery                calgary     T1      51     114  1.068  0.984  1.159  0.115  0.574
+27  Elastic net (anchor-mapped) | Detroit samples >=14 d before delivery                calgary     T2      47     114  1.078  0.996  1.166  0.062  0.612
+31  Elastic net (anchor-mapped) | Detroit samples >=14 d before delivery  pooled (fixed effect)     T1     116     163  1.072  1.004  1.145  0.039    NaN
+34  Elastic net (anchor-mapped) | Detroit samples >=14 d before delivery  pooled (fixed effect)     T2     102     165  1.061  0.997  1.130  0.062    NaN
+36                Elastic net (anchor-mapped) | adjusted for cell scores                detroit     T1      65      49  1.064  0.922  1.227  0.396  0.587
+39                Elastic net (anchor-mapped) | adjusted for cell scores                detroit     T2      62      51  1.066  0.946  1.201  0.295  0.561
+42                Elastic net (anchor-mapped) | adjusted for cell scores                calgary     T1      51     114  1.081  0.981  1.192  0.116  0.574
+45                Elastic net (anchor-mapped) | adjusted for cell scores                calgary     T2      47     114  1.080  0.977  1.193  0.131  0.612
+49                Elastic net (anchor-mapped) | adjusted for cell scores  pooled (fixed effect)     T1     116     163  1.076  0.993  1.166  0.076    NaN
+52                Elastic net (anchor-mapped) | adjusted for cell scores  pooled (fixed effect)     T2     109     165  1.074  0.995  1.159  0.067    NaN
+54                                           Elastic net (cell-adjusted)                detroit     T1      65      49  1.052  0.907  1.220  0.504  0.522
+57                                           Elastic net (cell-adjusted)                detroit     T2      62      51  1.061  0.954  1.181  0.273  0.562
+60                                           Elastic net (cell-adjusted)                calgary     T1      51     114  1.051  0.953  1.159  0.323  0.539
+63                                           Elastic net (cell-adjusted)                calgary     T2      47     114  1.050  0.947  1.165  0.354  0.545
+67                                           Elastic net (cell-adjusted)  pooled (fixed effect)     T1     116     163  1.051  0.969  1.140  0.233    NaN
+70                                           Elastic net (cell-adjusted)  pooled (fixed effect)     T2     109     165  1.056  0.980  1.137  0.153    NaN
+72                                           Elastic net (naive z-score)                detroit     T1      65      49  1.079  0.966  1.205  0.179  0.582
+75                                           Elastic net (naive z-score)                detroit     T2      62      51  1.058  0.958  1.169  0.267  0.557
+78                                           Elastic net (naive z-score)                calgary     T1      51     114  1.065  0.986  1.152  0.111  0.577
+81                                           Elastic net (naive z-score)                calgary     T2      47     114  1.077  0.999  1.160  0.053  0.613
+85                                           Elastic net (naive z-score)  pooled (fixed effect)     T1     116     163  1.070  1.004  1.140  0.038    NaN
+88                                           Elastic net (naive z-score)  pooled (fixed effect)     T2     109     165  1.070  1.008  1.136  0.027    NaN
+[ 1885.7s] 
+    cohort  n_case  n_term  pace_case  pace_term  sd_case  sd_term   diff      p    AUC  AUC_lo  AUC_hi
+0  detroit      57      47      0.603      0.566    0.297    0.412  0.037  0.608  0.458   0.343   0.572
+1  calgary      47     114      0.666      0.628    0.425    0.380  0.038  0.592  0.558   0.461   0.656
+[ 1885.7s] final model: alpha 0.3086634661459626 l1_ratio 0.9 non-zero genes 124
+[ 1885.7s] 
+       direction                      set  overlap  set_size  n_clock    fold       p     FDR
+15    up with GA   ESTROGEN_RESPONSE_LATE        4       100       54  6.7844  0.0028  0.1393
+78  down with GA        KRAS_SIGNALING_UP        4       108       70  4.8460  0.0092  0.4618
+30    up with GA         MTORC1_SIGNALING        4       163       54  4.1622  0.0153  0.2812
+14    up with GA  ESTROGEN_RESPONSE_EARLY        3       101       54  5.0380  0.0215  0.2812
+43    up with GA       TGF_BETA_SIGNALING        2        40       54  8.4806  0.0231  0.2812
+16    up with GA    FATTY_ACID_METABOLISM        3       112       54  4.5432  0.0281  0.2812
+21    up with GA                  HYPOXIA        3       123       54  4.1369  0.0357  0.2975
+36    up with GA              P53_PATHWAY        3       144       54  3.5336  0.0528  0.3770
+61  down with GA               DNA_REPAIR        3       119       70  3.2986  0.0625  0.7377
+71  down with GA                  HYPOXIA        3       123       70  3.1913  0.0677  0.7377
+[ 1885.8s] done

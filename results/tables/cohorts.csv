@@ -1,0 +1,10 @@
+cohort,group,women,samples,ga_min,ga_max,ga_del_median
+detroit,PPROM,37,169,10.3,36.7,34.7
+detroit,sPTL,33,141,9.1,36.1,35.1
+detroit,term,57,267,9.4,39.9,39.3
+calgary,PPROM,36,69,18.0,32.0,34.0
+calgary,sPTL,15,29,18.0,32.0,34.0
+calgary,term,114,228,17.0,33.0,39.0
+newyork,term,43,147,7.4,39.3,39.3
+vdaart,PTB,12,12,11.0,18.28571429,33.928571430000005
+vdaart,term,145,145,10.0,18.85714286,39.28571429

@@ -1,0 +1,10 @@
+{
+ "n_genes": 9159,
+ "n_common": 17629,
+ "n_nonzero": 124,
+ "alpha": 0.3086634661459626,
+ "l1_ratio": 0.9,
+ "n_repeats": 5,
+ "seed": 20261204,
+ "cadj_nonzero": 75
+}

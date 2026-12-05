@@ -1,0 +1,4 @@
+observed {'T1': (np.float64(1.07), np.float64(2.054)), 'T2': (np.float64(1.063), np.float64(1.977))}
+  window  OR_obs   z_obs  n_perm  p_two_sided  p_one_sided  null_z_97_5  n_repeats
+0     T1  1.0705  2.0544    1000        0.037        0.022       1.9182          5
+1     T2  1.0628  1.9769    1000        0.036        0.024       1.9411          5

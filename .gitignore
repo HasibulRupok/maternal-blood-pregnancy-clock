@@ -1,0 +1,19 @@
+# manuscript and notes are not shared here
+paper/
+Pregnancy_clock_literature_review.md
+
+# large input and intermediate data: recreate with code/00_download.py and code/01_prepare.py
+data/raw/
+data/processed/
+
+# superseded script and scratch logs
+code/04_baseline.py
+results/perm_test_log.txt
+
+# Python / OS clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.part
